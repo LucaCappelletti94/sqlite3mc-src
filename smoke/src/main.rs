@@ -2,6 +2,9 @@
 
 use std::ffi::{c_char, CStr};
 
+// The library carries the compiled amalgamation these declarations link against.
+use sqlite3mc_src_smoke as _;
+
 unsafe extern "C" {
     fn sqlite3_libversion() -> *const c_char;
     fn sqlite3mc_version() -> *const c_char;

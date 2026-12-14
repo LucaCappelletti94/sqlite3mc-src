@@ -1,5 +1,5 @@
 //! The encrypted files native and Wasm SQLite3MC hand each other, and the checks both sides run on them.
-//! The native `interop` binary and the Wasm tests include this file, each next to its own `ffi` module.
+//! The native smoke library and the Wasm crate include this file, each next to its own `ffi` module.
 
 use super::ffi;
 use std::ffi::{c_int, CStr, CString};
@@ -133,6 +133,29 @@ pub fn write(name: &str, pragmas: &[&str], marker: &str) {
          WITH RECURSIVE n(i) AS (SELECT 1 UNION ALL SELECT i + 1 FROM n WHERE i < {ROWS})
          INSERT INTO t SELECT '{marker} ' || i || ' ' || hex(zeroblob(40)) FROM n;"
     ));
+}
+
+/// Creates tables with an index each in one transaction on the incremental auto-vacuum database `name`,
+/// in the format `pragmas` select, and asserts it stays intact.
+///
+/// # Panics
+///
+/// If a statement fails or the integrity check finds damage.
+pub fn auto_vacuum(name: &str, pragmas: &[&str]) {
+    let db = Db::open(
+        name,
+        &[pragmas, &[KEY, "PRAGMA auto_vacuum = INCREMENTAL"]].concat(),
+    );
+    assert_eq!(db.text("PRAGMA auto_vacuum"), "2", "{name}");
+    db.exec("BEGIN IMMEDIATE");
+    for n in 0..200 {
+        db.exec(&format!(
+            "CREATE TABLE g{n} (id BLOB NOT NULL, n INTEGER, PRIMARY KEY (id, n)) STRICT;
+             CREATE INDEX g{n}_n ON g{n} (n);"
+        ));
+    }
+    db.exec("COMMIT");
+    assert_eq!(db.text("PRAGMA integrity_check"), "ok", "{name}");
 }
 
 /// Asserts `bytes`, the file `name` holding rows that start with `marker`, is encrypted on every page,
