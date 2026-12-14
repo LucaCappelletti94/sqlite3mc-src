@@ -122,6 +122,8 @@ jobs:
           echo "SMOKE_MANIFEST=target/package/$dir/smoke/Cargo.toml" >> "$GITHUB_ENV"
       - run: cargo run --manifest-path "$SMOKE_MANIFEST"
         shell: bash
+      - run: cargo test --release --manifest-path "$SMOKE_MANIFEST"
+        shell: bash
 
   interop:
     name: Native and Wasm SQLite3MC open each other's files
