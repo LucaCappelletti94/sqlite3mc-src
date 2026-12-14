@@ -4,4 +4,4 @@ version = 3
 
 [[package]]
 name = "sqlite3mc-src"
-version = "207.1.0+sqlite3mc-2.7.1-sqlite-3.54.1"
+version = "208.0.0+sqlite3mc-2.8.0-sqlite-3.54.1"

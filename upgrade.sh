@@ -2,9 +2,9 @@
 
 # Re-vendors the pinned release byte for byte, trusting the pinned checksum only while the release's signed SHA256SUMS lists it. bump.sh moves the pins.
 
-SQLITE3MC_VERSION="2.7.1"
+SQLITE3MC_VERSION="2.8.0"
 SQLITE_VERSION="3.54.1"
-ARCHIVE_SHA256="d6bc59678e015c5ac6d3ec5d7b657c351230b36c8052b185e446c9d52ba01af0"
+ARCHIVE_SHA256="426d5f6c1800f6da21bb2f6b8c1ec8f7cd219b48bc4d54319859e5c345444c0f"
 
 cd "$(dirname "$0")"
 . ./sigstore.sh
