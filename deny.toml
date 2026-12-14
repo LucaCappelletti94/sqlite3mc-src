@@ -16,6 +16,9 @@ multiple-versions = "deny"
 multiple-versions-include-dev = true
 wildcards = "deny"
 allow-wildcard-paths = true
+# sqlite-wasm-rs 0.6 pins its own vendored 205.1.0 as a build dependency, and wasm/ builds this checkout
+# through SQLITE_WASM_RS_SOURCE_DIR, so both copies of sqlite3mc-src are wanted.
+skip = [{ name = "sqlite3mc-src", version = "=205.1.0" }]
 
 [sources]
 unknown-registry = "deny"
